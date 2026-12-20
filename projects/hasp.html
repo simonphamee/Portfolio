@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NASA HASP Solar Radiation Payload — Simon Pham</title>
+  <meta name="description" content="Memory PCB and enclosure design for SURF, a balloon experiment to detect radiation-induced bit flips in SRAM.">
+  <meta name="author" content="Duy (Simon) Pham">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://simonphamee.com/projects/hasp.html">
+  <meta property="og:title" content="NASA HASP Solar Radiation Payload — Simon Pham">
+  <meta property="og:description" content="Memory PCB and enclosure design for SURF, a balloon experiment to detect radiation-induced bit flips in SRAM.">
+  <meta property="og:url" content="https://simonphamee.com/projects/hasp.html">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://simonphamee.com/images/hasp-stack.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../site.css">
+  <script src="../site.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header">
+    <div class="wrap navbar">
+      <a class="brand" href="../index.html#top" aria-label="Simon Pham, home"><svg class="icon mark" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="2.25" d="M1.8 11v2M5.2 8.25v7.5M8.6 3.75v16.5M12 7.5v9M15.4 1.75v20.5M18.8 7.5v9M22.2 10.25v3.5"/></svg> Simon Pham</a>
+      <nav id="navigation" class="nav" aria-label="Main">
+        <a href="../index.html#projects" aria-current="true">Projects</a>
+        <a href="../index.html#research">Research</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+      <a class="btn resume" href="../resume.pdf" target="_blank" rel="noopener">Résumé <svg class="icon out" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+      <button class="toggle js" aria-controls="navigation" aria-label="Open menu" aria-expanded="false"><svg class="icon menu" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8h19M2.5 16h19"/></svg><svg class="icon close" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5.5 5.5 13 13m0-13-13 13"/></svg></button>
+    </div>
+  </header>
+  <main id="main">
+
+    <article class="case wrap case-hasp">
+      <a class="back" href="../index.html#projects"><svg class="icon left" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3m7.5 7.5L3 12l7.5-7.5"/></svg> All projects</a>
+      <header class="case-intro">
+        <div class="case-copy">
+          <p class="micro">UMass Boston · Senior capstone</p>
+          <h1>NASA HASP Solar Radiation Payload</h1>
+          <p>How do you tell a radiation-induced bit flip from a power glitch? I led the memory PCB work for SURF, our team’s balloon payload, and helped design the board stack and enclosure.</p>
+          <div class="resources"><a class="btn primary" href="#hardware">Explore the hardware <svg class="icon down" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v17m-7-7 7 7 7-7"/></svg></a></div>
+        </div>
+        <figure class="design-views">
+          <div class="study-frames">
+            <div class="study-frame" ><div class="cad-view"><img src="../images/hasp-enclosure.webp" width="1800" height="1300" alt="FreeCAD cutaway of the insulated SURF payload assembly"></div></div>
+            <div class="study-frame" hidden><div class="cad-view"><img src="../images/hasp-stack.webp" width="1800" height="1300" alt="Two memory boards mounted above a power distribution board"></div></div>
+            <div class="study-frame" hidden><div class="flat-view memory"><img src="../images/hasp-memory.webp" width="1568" height="1568" alt="KiCad view of the revision A memory PCB with its four by four SRAM array"></div></div>
+          </div>
+          <div class="switches js" role="group" aria-label="Select design view">
+            <button type="button" data-frame="0" aria-pressed="true">Enclosure</button>
+            <button type="button" data-frame="1" aria-pressed="false">Board stack</button>
+            <button type="button" data-frame="2" aria-pressed="false">Memory PCB</button>
+          </div>
+          <figcaption class="art-type">Team ARES · FreeCAD assembly and KiCad layout</figcaption>
+        </figure>
+      </header>
+      <dl class="numbers">
+        <div><dt>SRAM chips</dt><dd>32</dd></div>
+        <div><dt>memory boards</dt><dd>2</dd></div>
+        <div><dt>address counter</dt><dd>20-bit</dd></div>
+      </dl>
+      
+      <div class="case-body split">
+        <section><h2>Design notes</h2>
+          <ul class="tags"><li>KiCad</li><li>FreeCAD</li><li>Digital logic</li><li>Mechanical integration</li></ul>
+        </section>
+        <div class="story">
+          <h3>Two boards, one layout</h3>
+          <p>Our proposal for NASA’s 2027 High Altitude Student Platform calls for writing a known pattern to static RAM and checking it for changes at altitude. I worked on the KiCad layout for a 4 × 4 array of memory chips. We use the same PCB twice, with solder jumpers to distinguish the boards and their sensors.</p>
+          <h3>Scanning memory with two signals</h3>
+          <p>The scan visits each address in order, so the controller only needs to tell the board when to advance or reset. Two counters on the PCB generate the 20-bit address. That saves 18 controller pins while favoring sequential reads over random access.</p>
+          <h3>Keeping the monitor powered</h3>
+          <p>I helped separate the memory supply from the monitoring circuit. The load switch can disconnect the SRAM while the current and temperature sensors stay powered. That gives us a way to flag readings taken during a power interruption.</p>
+          <h3>Fitting the stack into the enclosure</h3>
+          <p>I worked with the team on mechanical integration. Our FreeCAD assembly uses STEP models from KiCad to place the power board below both memory boards. One constraint was leaving room for the 40-pin ribbon cable alongside the stack and the insulation.</p>
+        </div>
+      </div>
+      
+      <section class="case-media case-diagram">
+        <h2>Addressing circuit</h2>
+        <figure class="diagram">
+            <div class="logic" role="img" aria-label="The controller supplies clock and reset signals to two cascaded counters. Their 20 address lines go to the SRAM array.">
+              <b>Controller</b>
+              <span>Clock + reset</span>
+              <b>Two counters</b>
+              <span>20 address lines</span>
+              <b>SRAM array</b>
+            </div>
+            <figcaption><b>Sequential addressing</b> Each clock pulse advances one address. Reset returns the scan to the start.</figcaption>
+          </figure>
+      </section>
+      <section class="case-media" id="hardware">
+        <h2>PCB and enclosure CAD</h2>
+        <div class="gallery gallery-4">
+          <figure>
+            <a class="enlarge" href="../images/hasp-memory.webp" data-caption="Rev A memory PCB" aria-label="Enlarge Rev A memory PCB">
+              <img loading="lazy" src="../images/hasp-memory.webp" alt="The 40-pin header feeds a row of bus logic above the 16 SRAM chips.">
+              <span><svg class="icon zoom" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.25"/><path d="M16 16l5.5 5.5M7.5 10.5h6m-3-3v6"/></svg></span>
+            </a>
+            <figcaption><b>Rev A memory PCB</b> The 40-pin header feeds a row of bus logic above the 16 SRAM chips.</figcaption>
+          </figure>
+          <figure>
+            <a class="enlarge" href="../images/hasp-monitor.webp" data-caption="Memory rail protection" aria-label="Enlarge Memory rail protection">
+              <img loading="lazy" src="../images/hasp-monitor.webp" alt="The INA226 current monitor and TPS2553 latching load switch in the memory-board schematic.">
+              <span><svg class="icon zoom" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.25"/><path d="M16 16l5.5 5.5M7.5 10.5h6m-3-3v6"/></svg></span>
+            </a>
+            <figcaption><b>Memory rail protection</b> The INA226 current monitor and TPS2553 latching load switch in the memory-board schematic.</figcaption>
+          </figure>
+          <figure>
+            <a class="enlarge" href="../images/hasp-stack.webp" data-caption="Board stack" aria-label="Enlarge Board stack">
+              <img loading="lazy" src="../images/hasp-stack.webp" alt="The two memory boards sit above the power distribution board on spacers.">
+              <span><svg class="icon zoom" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.25"/><path d="M16 16l5.5 5.5M7.5 10.5h6m-3-3v6"/></svg></span>
+            </a>
+            <figcaption><b>Board stack</b> The two memory boards sit above the power distribution board on spacers.</figcaption>
+          </figure>
+          <figure>
+            <a class="enlarge" href="../images/hasp-enclosure.webp" data-caption="Enclosure cutaway" aria-label="Enlarge Enclosure cutaway">
+              <img loading="lazy" src="../images/hasp-enclosure.webp" alt="Our FreeCAD model shows the mounting plate, board clearances, and foam pockets in blue.">
+              <span><svg class="icon zoom" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.25"/><path d="M16 16l5.5 5.5M7.5 10.5h6m-3-3v6"/></svg></span>
+            </a>
+            <figcaption><b>Enclosure cutaway</b> Our FreeCAD model shows the mounting plate, board clearances, and foam pockets in blue.</figcaption>
+          </figure>
+        </div>
+      </section>
+      <a class="next-case" href="spectrum-sensing.html">
+        <div><span class="micro">Next project</span><h2>Distributed Spectrum Sensing</h2></div><svg class="icon right" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7.5-7.5L21 12l-7.5 7.5"/></svg>
+      </a>
+    </article>
+        <dialog id="viewer" aria-label="Image viewer">
+      <div class="viewer-inner">
+        <button class="dismiss" aria-label="Close image" autofocus><svg class="icon close" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5.5 5.5 13 13m0-13-13 13"/></svg></button>
+        <img class="full" alt="">
+        <div class="view-control">
+          <button class="prev" aria-label="Previous image"><svg class="icon left" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3m7.5 7.5L3 12l7.5-7.5"/></svg></button>
+          <div class="caption" aria-live="polite"></div>
+          <button class="next" aria-label="Next image"><svg class="icon right" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7.5-7.5L21 12l-7.5 7.5"/></svg></button>
+        </div>
+        <a class="original" target="_blank" rel="noopener">Open full image <svg class="icon out" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+      </div>
+    </dialog>
+  </main>
+  <footer class="footer">
+    <div class="wrap">
+      <span>© <span data-year>2026</span> Duy (Simon) Pham</span>
+      <a href="#top">Back to top <svg class="icon up" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5v-17m-7 7 7-7 7 7"/></svg></a>
+    </div>
+  </footer>
+</body>
+</html>

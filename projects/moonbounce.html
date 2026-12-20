@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Moonbounce Antenna — Simon Pham</title>
+  <meta name="description" content="Sizing a parabolic antenna for a 1.3 GHz radio signal that travels to the Moon and back.">
+  <meta name="author" content="Duy (Simon) Pham">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://simonphamee.com/projects/moonbounce.html">
+  <meta property="og:title" content="Moonbounce Antenna — Simon Pham">
+  <meta property="og:description" content="Sizing a parabolic antenna for a 1.3 GHz radio signal that travels to the Moon and back.">
+  <meta property="og:url" content="https://simonphamee.com/projects/moonbounce.html">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://simonphamee.com/images/moonbounce.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../site.css">
+  <script src="../site.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header">
+    <div class="wrap navbar">
+      <a class="brand" href="../index.html#top" aria-label="Simon Pham, home"><svg class="icon mark" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="2.25" d="M1.8 11v2M5.2 8.25v7.5M8.6 3.75v16.5M12 7.5v9M15.4 1.75v20.5M18.8 7.5v9M22.2 10.25v3.5"/></svg> Simon Pham</a>
+      <nav id="navigation" class="nav" aria-label="Main">
+        <a href="../index.html#projects" aria-current="true">Projects</a>
+        <a href="../index.html#research">Research</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+      <a class="btn resume" href="../resume.pdf" target="_blank" rel="noopener">Résumé <svg class="icon out" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+      <button class="toggle js" aria-controls="navigation" aria-label="Open menu" aria-expanded="false"><svg class="icon menu" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8h19M2.5 16h19"/></svg><svg class="icon close" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5.5 5.5 13 13m0-13-13 13"/></svg></button>
+    </div>
+  </header>
+  <main id="main">
+
+    <article class="case wrap case-moonbounce">
+      <a class="back" href="../index.html#projects"><svg class="icon left" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3m7.5 7.5L3 12l7.5-7.5"/></svg> All projects</a>
+      <header class="case-intro">
+        <div class="case-copy">
+          <p class="micro">RF &amp; analog</p>
+          <h1>Moonbounce Antenna</h1>
+          <p>How big would a dish need to be to pick up an echo from the Moon? I worked backward from the signal I wanted at the receiver.</p>
+          <div class="resources"><a class="btn primary" href="../The%20Moon.pdf" target="_blank" rel="noopener">Design report <svg class="icon out" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+            <a class="btn secondary" href="../Moon-Bounce-Elint.pdf" target="_blank" rel="noopener">Original article <svg class="icon out" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
+        </div>
+        <figure>
+          <img width="1200" height="800" src="../images/moonbounce.webp" alt="">
+          <figcaption class="art-type">Concept image of an Earth–Moon–Earth link</figcaption>
+        </figure>
+      </header>
+      <dl class="numbers">
+        <div><dt>carrier</dt><dd>1.3 GHz</dd></div>
+        <div><dt>modeled path</dt><dd>770,000 km</dd></div>
+        <div><dt>target SNR</dt><dd>20 dB</dd></div>
+      </dl>
+      <section class="origins" aria-labelledby="origin-title">
+        <div class="split">
+          <div>
+            <h2 id="origin-title">Where it started</h2>
+            <a href="../Moon-Bounce-Elint.pdf#page=4" target="_blank" rel="noopener" class="text-link">See the original traces <svg class="icon out" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+          </div>
+          <p>In <cite>Moon Bounce Elint</cite>, Frank Eliot describes three radar pulses sent 20 seconds apart. Each lasted 800 microseconds, yet the echoes came back with different shapes. Reflections from different parts of the Moon can reinforce or cancel one another. Seeing how much the return varied made me wonder how much gain a receiver would need.</p>
+        </div>
+        <figure class="historic-figure">
+          <div class="traces">
+            <div>
+              <img loading="lazy" src="../images/lunar-echo-1.jpg" width="400" height="139" alt="Lunar echo 1 with an elongated tail">
+              <span><b>01</b> Extended trailing edge</span>
+            </div>
+            <div>
+              <img loading="lazy" src="../images/lunar-echo-2.jpg" width="400" height="163" alt="Lunar echo 2 with a gradual rise">
+              <span><b>02</b> Slower rise</span>
+            </div>
+            <div>
+              <img loading="lazy" src="../images/lunar-echo-3.jpg" width="400" height="182" alt="Lunar echo 3 with a narrow pulse">
+              <span><b>03</b> Closest to the transmitted shape</span>
+            </div>
+          </div>
+          <figcaption>Historical oscillograph traces from Frank Eliot, <a href="../Moon-Bounce-Elint.pdf#page=4" target="_blank" rel="noopener"><cite>Moon Bounce Elint</cite></a>, figure 1, pp. 4–5. CIA Historical Review Program.</figcaption>
+        </figure>
+      </section>
+      <div class="case-body split">
+        <section><h2>Design notes</h2>
+          <ul class="tags"><li>Link budget</li><li>RF propagation</li><li>Antenna design</li></ul>
+        </section>
+        <div class="story">
+          <h3>Starting with the noise</h3>
+          <p>I used a 1 kHz receiver bandwidth and a thermal noise estimate of −144 dBm. For a target signal-to-noise ratio of 20 dB, the receiver would need about −124 dBm of signal power.</p>
+          <h3>From power to diameter</h3>
+          <p>Using the radar range equation, I modeled the round trip at 1.3 GHz. With a 60 dBm transmitter and equal gain at both ends, my link budget called for 43.45 dBi per antenna. At 60% aperture efficiency, that corresponds to a dish about 14.1 m across.</p>
+          <h3>Leaving room for losses</h3>
+          <p>The modeled 14.1 m dish only just meets the target. In my report I recommended a diameter closer to 20 m to allow for additional losses.</p>
+        </div>
+      </div>
+      
+      <section class="case-media case-diagram">
+        <h2>Dish size and signal strength</h2>
+        <figure class="diagram">
+            <div class="roundtrip">
+              <img width="1536" height="1024" loading="lazy" src="../images/antenna.webp" alt="An antenna pointing toward the Moon">
+              <div class="meter">
+                <div class="js meter-control">
+                  <label for="dish">Dish diameter <output id="size" for="dish">14.1 m</output></label>
+                  <input type="range" id="dish" min="5" max="25" value="14.1" step="0.1" aria-describedby="model-note" aria-valuetext="14.1 meters">
+                  <div class="scale"><span>5 m</span><span>25 m</span></div>
+                </div>
+                <strong id="snr">20.0 dB</strong>
+                <span>Modeled signal-to-noise ratio</span>
+              </div>
+            </div>
+            <figcaption id="model-note"><b>What changes with dish size?</b> This estimate scales the report’s 14.1 m design equally at both ends of the link, holding efficiency, power, and noise constant. The signal still takes about 2.57 seconds to travel 770,000 km. <a class="inline" href="../index.html#top">Try the echo simulation ↗</a></figcaption>
+          </figure>
+      </section>
+      
+      <a class="next-case" href="drone-monitor.html">
+        <div><span class="micro">Next project</span><h2>Drone Health Monitor</h2></div><svg class="icon right" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7.5-7.5L21 12l-7.5 7.5"/></svg>
+      </a>
+    </article>
+    
+  </main>
+  <footer class="footer">
+    <div class="wrap">
+      <span>© <span data-year>2026</span> Duy (Simon) Pham</span>
+      <a href="#top">Back to top <svg class="icon up" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5v-17m-7 7 7-7 7 7"/></svg></a>
+    </div>
+  </footer>
+</body>
+</html>

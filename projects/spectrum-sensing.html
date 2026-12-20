@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Distributed Spectrum Sensing — Simon Pham</title>
+  <meta name="description" content="A three-node radio testbed for studying how receivers share observations when network links drop out.">
+  <meta name="author" content="Duy (Simon) Pham">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://simonphamee.com/projects/spectrum-sensing.html">
+  <meta property="og:title" content="Distributed Spectrum Sensing — Simon Pham">
+  <meta property="og:description" content="A three-node radio testbed for studying how receivers share observations when network links drop out.">
+  <meta property="og:url" content="https://simonphamee.com/projects/spectrum-sensing.html">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://simonphamee.com/images/spectrum.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../site.css">
+  <script src="../site.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header">
+    <div class="wrap navbar">
+      <a class="brand" href="../index.html#top" aria-label="Simon Pham, home"><svg class="icon mark" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="2.25" d="M1.8 11v2M5.2 8.25v7.5M8.6 3.75v16.5M12 7.5v9M15.4 1.75v20.5M18.8 7.5v9M22.2 10.25v3.5"/></svg> Simon Pham</a>
+      <nav id="navigation" class="nav" aria-label="Main">
+        <a href="../index.html#projects" aria-current="true">Projects</a>
+        <a href="../index.html#research">Research</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+      <a class="btn resume" href="../resume.pdf" target="_blank" rel="noopener">Résumé <svg class="icon out" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+      <button class="toggle js" aria-controls="navigation" aria-label="Open menu" aria-expanded="false"><svg class="icon menu" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8h19M2.5 16h19"/></svg><svg class="icon close" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5.5 5.5 13 13m0-13-13 13"/></svg></button>
+    </div>
+  </header>
+  <main id="main">
+
+    <article class="case wrap case-spectrum-sensing">
+      <a class="back" href="../index.html#projects"><svg class="icon left" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3m7.5 7.5L3 12l7.5-7.5"/></svg> All projects</a>
+      <header class="case-intro">
+        <div class="case-copy">
+          <p class="micro">Wireless research</p>
+          <h1>Distributed Spectrum Sensing</h1>
+          <p>Two radios can listen to the same channel and disagree about whether it’s occupied. At UMass Boston’s UCaN Lab, I study how the links between receivers shape that decision.</p>
+          <div class="resources"><a class="btn primary" href="../DSS-Midterm.pdf" target="_blank" rel="noopener">Midterm report <svg class="icon out" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+            <a class="btn secondary" href="../Research_Presentation.pdf" target="_blank" rel="noopener">Workshop slides <svg class="icon out" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
+        </div>
+        <a class="poster-link" href="../NewSDR2026.pdf" target="_blank" rel="noopener" aria-label="Open the full NEWSDR 2026 research poster as a PDF">
+          <span class="poster-meta micro">Poster preview <svg class="icon out" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></span>
+          <img src="../images/newsdr-poster.webp" width="1160" height="1739" alt="NEWSDR 2026 poster about a remote SDR testbed for distributed cooperative spectrum sensing">
+          <span class="poster-title">NEWSDR 2026 <span>PDF</span></span>
+        </a>
+      </header>
+      <dl class="numbers">
+        <div><dt>sensing nodes</dt><dd>3</dd></div>
+        <div><dt>connectivity matrix</dt><dd>3 × 3</dd></div>
+        <div><dt>signal processing</dt><dd>GNU Radio</dd></div>
+      </dl>
+      
+      <div class="case-body split">
+        <section><h2>My research</h2>
+          <ul class="tags"><li>Inter-node connectivity</li><li>GNU Radio</li><li>Raspberry Pi</li><li>ZeroMQ</li><li>MATLAB</li></ul>
+        </section>
+        <div class="story">
+          <h3>From received power to a decision</h3>
+          <p>A weak signal at one receiver can be clear at another. Our framework maps each power reading to a confidence value between zero and one. I used MATLAB to study how the threshold changes the risk of declaring an idle channel busy.</p>
+          <h3>Running repeatable experiments</h3>
+          <p>I wrote Python scripts that set GNU Radio parameters through XML-RPC and collect power measurements through ZeroMQ. My Bash scripts moved configurations and results between a Linux controller and the Raspberry Pi nodes. Our team presented this work at NEWSDR 2026.</p>
+          <h3>Controlling who can share data</h3>
+          <p>For the AFRL University Competition, I worked on connectivity between nodes. I implemented a binary matrix that lets us turn individual links on and off. Each node receives its row from a CSV configuration and uses it in GNU Radio to control which messages it accepts.</p>
+          <h3>The next experiment</h3>
+          <p>With manual link control in place, we can replay the same observations across different networks. We plan to compare isolated packet losses with bursts of losses and measure how quickly the nodes agree.</p>
+        </div>
+      </div>
+      <section class="node-study" aria-labelledby="node-title">
+        <div class="model-copy">
+          <h2 id="node-title">Which nodes can talk?</h2>
+          <p>Each row of the matrix tells one receiver whose updates to accept. A <b>1</b> allows a message through and a <b>0</b> blocks it. Each node keeps its own reading.</p>
+          <div class="switches js" role="group" aria-label="Select a network example">
+            <button type="button" data-example="all" aria-pressed="true">All links</button>
+            <button type="button" data-example="relay" aria-pressed="false">Remove A–C</button>
+            <button type="button" data-example="isolate" aria-pressed="false">Isolate C</button>
+          </div>
+          <p class="explanation" role="status">Each node receives updates directly from both of its neighbors.</p>
+          <a class="text-link" href="../DSS-Midterm.pdf#page=6" target="_blank" rel="noopener">See the testbed example <svg class="icon out" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+        </div>
+        <figure class="node-figure">
+          <figcaption class="micro">Three-node model</figcaption>
+          <div class="node-plot">
+            <svg class="network" viewBox="0 0 320 250" aria-hidden="true">
+              <path data-pair="01" d="M160 54L48 194" stroke="currentColor" stroke-width="4"/>
+              <path data-pair="02" d="M160 54L272 194" stroke="currentColor" stroke-width="4"/>
+              <path data-pair="12" d="M48 194H272" stroke="currentColor" stroke-width="4"/>
+              <g transform="translate(160 54)">
+                <circle r="40" fill="#e5edff"/><circle r="32" fill="#fff" stroke="currentColor" stroke-width="3"/>
+                <text x="0" y="10" text-anchor="middle" font-size="30" font-weight="590" fill="currentColor">A</text>
+              </g>
+              <g transform="translate(48 194)">
+                <circle r="40" fill="#e5edff"/><circle r="32" fill="#fff" stroke="currentColor" stroke-width="3"/>
+                <text x="0" y="10" text-anchor="middle" font-size="30" font-weight="590" fill="currentColor">B</text>
+              </g>
+              <g transform="translate(272 194)">
+                <circle r="40" fill="#e5edff"/><circle r="32" fill="#fff" stroke="currentColor" stroke-width="3"/>
+                <text x="0" y="10" text-anchor="middle" font-size="30" font-weight="590" fill="currentColor">C</text>
+              </g>
+            </svg>
+            <table class="matrix" aria-label="Connectivity matrix, receivers in rows and senders in columns">
+              <thead><tr><td></td><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th></tr></thead>
+              <tbody><tr><th scope="row">A</th><td data-pair="00">1</td><td data-pair="01">1</td><td data-pair="02">1</td></tr><tr><th scope="row">B</th><td data-pair="01">1</td><td data-pair="11">1</td><td data-pair="12">1</td></tr><tr><th scope="row">C</th><td data-pair="02">1</td><td data-pair="12">1</td><td data-pair="22">1</td></tr></tbody>
+            </table>
+          </div>
+        </figure>
+      </section>
+      
+      <section class="case-media" id="hardware">
+        <h2>Inside the testbed</h2>
+        <div class="gallery gallery-4">
+          <figure>
+            <a class="enlarge" href="../images/sdr-field.webp" data-caption="Outdoor testbed" aria-label="Enlarge Outdoor testbed">
+              <img loading="lazy" src="../images/sdr-field.webp" alt="The control network and three Raspberry Pi sensing nodes alongside the campus deployment.">
+              <span><svg class="icon zoom" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.25"/><path d="M16 16l5.5 5.5M7.5 10.5h6m-3-3v6"/></svg></span>
+            </a>
+            <figcaption><b>Outdoor testbed</b> The control network and three Raspberry Pi sensing nodes alongside the campus deployment.</figcaption>
+          </figure>
+          <figure>
+            <a class="enlarge" href="../images/sdr-flowgraphs.webp" data-caption="GNU Radio flowgraphs" aria-label="Enlarge GNU Radio flowgraphs">
+              <img loading="lazy" src="../images/sdr-flowgraphs.webp" alt="The PlutoSDR transmitter and RTL-SDR receiver used in the testbed.">
+              <span><svg class="icon zoom" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.25"/><path d="M16 16l5.5 5.5M7.5 10.5h6m-3-3v6"/></svg></span>
+            </a>
+            <figcaption><b>GNU Radio flowgraphs</b> The PlutoSDR transmitter and RTL-SDR receiver used in the testbed.</figcaption>
+          </figure>
+          <figure>
+            <a class="enlarge" href="../images/newsdr.webp" data-caption="NEWSDR 2026" aria-label="Enlarge NEWSDR 2026">
+              <img loading="lazy" src="../images/newsdr.webp" alt="Our team at the New England Workshop on Software Defined Radio.">
+              <span><svg class="icon zoom" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.25"/><path d="M16 16l5.5 5.5M7.5 10.5h6m-3-3v6"/></svg></span>
+            </a>
+            <figcaption><b>NEWSDR 2026</b> Our team at the New England Workshop on Software Defined Radio.</figcaption>
+          </figure>
+          <figure>
+            <a class="enlarge" href="../images/newsdr-poster.webp" data-caption="Workshop poster" aria-label="Enlarge Workshop poster">
+              <img loading="lazy" src="../images/newsdr-poster.webp" alt="Our experimental setup, automation, and simulation results.">
+              <span><svg class="icon zoom" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.25"/><path d="M16 16l5.5 5.5M7.5 10.5h6m-3-3v6"/></svg></span>
+            </a>
+            <figcaption><b>Workshop poster</b> Our experimental setup, automation, and simulation results.</figcaption>
+          </figure>
+        </div>
+      </section>
+      <a class="next-case" href="moonbounce.html">
+        <div><span class="micro">Next project</span><h2>Moonbounce Antenna</h2></div><svg class="icon right" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7.5-7.5L21 12l-7.5 7.5"/></svg>
+      </a>
+    </article>
+        <dialog id="viewer" aria-label="Image viewer">
+      <div class="viewer-inner">
+        <button class="dismiss" aria-label="Close image" autofocus><svg class="icon close" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5.5 5.5 13 13m0-13-13 13"/></svg></button>
+        <img class="full" alt="">
+        <div class="view-control">
+          <button class="prev" aria-label="Previous image"><svg class="icon left" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3m7.5 7.5L3 12l7.5-7.5"/></svg></button>
+          <div class="caption" aria-live="polite"></div>
+          <button class="next" aria-label="Next image"><svg class="icon right" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7.5-7.5L21 12l-7.5 7.5"/></svg></button>
+        </div>
+        <a class="original" target="_blank" rel="noopener">Open full image <svg class="icon out" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+      </div>
+    </dialog>
+  </main>
+  <footer class="footer">
+    <div class="wrap">
+      <span>© <span data-year>2026</span> Duy (Simon) Pham</span>
+      <a href="#top">Back to top <svg class="icon up" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5v-17m-7 7 7-7 7 7"/></svg></a>
+    </div>
+  </footer>
+</body>
+</html>
