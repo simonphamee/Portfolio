@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Modular Autonomous Underwater Vehicle — Simon Pham</title>
+  <meta name="description" content="I lead a six-student team designing an AUV for cable detection and water monitoring. My focus is the STM32 carrier board.">
+  <meta name="author" content="Duy (Simon) Pham">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://simonphamee.com/projects/auv.html">
+  <meta property="og:title" content="Modular Autonomous Underwater Vehicle — Simon Pham">
+  <meta property="og:description" content="I lead a six-student team designing an AUV for cable detection and water monitoring. My focus is the STM32 carrier board.">
+  <meta property="og:url" content="https://simonphamee.com/projects/auv.html">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://simonphamee.com/images/auv-assembly.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../site.css">
+  <script src="../site.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header">
+    <div class="wrap navbar">
+      <a class="brand" href="../index.html#top" aria-label="Simon Pham, home"><svg class="icon mark" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="2.25" d="M1.8 11v2M5.2 8.25v7.5M8.6 3.75v16.5M12 7.5v9M15.4 1.75v20.5M18.8 7.5v9M22.2 10.25v3.5"/></svg> Simon Pham</a>
+      <nav id="navigation" class="nav" aria-label="Main">
+        <a href="../index.html#projects" aria-current="true">Projects</a>
+        <a href="../index.html#research">Research</a>
+        <a href="../index.html#experience">Experience</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+      <a class="btn resume" href="../resume.pdf" target="_blank" rel="noopener">Résumé <svg class="icon out" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+      <button class="toggle js" aria-controls="navigation" aria-label="Open menu" aria-expanded="false"><svg class="icon menu" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 8h19M2.5 16h19"/></svg><svg class="icon close" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5.5 5.5 13 13m0-13-13 13"/></svg></button>
+    </div>
+  </header>
+  <main id="main">
+
+    <article class="case wrap case-auv">
+      <a class="back" href="../index.html#projects"><svg class="icon left" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3m7.5 7.5L3 12l7.5-7.5"/></svg> All projects</a>
+      <header class="case-intro">
+        <div class="case-copy">
+          <p class="micro">NASA ORBIT Earth · MassRobotics&nbsp;2027</p>
+          <h1>Modular Autonomous Underwater Vehicle</h1>
+          <p>I lead a six-student team at UMass Boston developing an AUV for NASA ORBIT Earth and MassRobotics 2027. I designed the first version of its STM32 carrier board.</p>
+          <div class="resources"><a class="btn primary" href="#hardware">Explore the design <svg class="icon down" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v17m-7-7 7 7 7-7"/></svg></a>
+            <a class="btn secondary" href="#vision">Vision experiment <svg class="icon down" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v17m-7-7 7 7 7-7"/></svg></a></div>
+        </div>
+        <figure class="design-views">
+          <div class="study-frames">
+            <div class="study-frame" ><div class="flat-view auv-cad"><img src="../images/auv-assembly.webp" width="1536" height="1024" alt="Side and top CAD views of the modified underwater vehicle assembly"></div></div>
+            <div class="study-frame" hidden><div class="flat-view auv-drawing"><img src="../images/auv-schematic.webp" width="1151" height="804" alt="Draft STM32 carrier board schematic"></div></div>
+            <div class="study-frame" hidden><div class="flat-view auv-drawing"><img src="../images/auv-architecture.webp" width="1633" height="1085" alt="Proposed connections between power, sensors, processors and six thrusters"></div></div>
+          </div>
+          <div class="switches js" role="group" aria-label="Select design view">
+            <button type="button" data-frame="0" aria-pressed="true">Assembly</button>
+            <button type="button" data-frame="1" aria-pressed="false">Schematic</button>
+            <button type="button" data-frame="2" aria-pressed="false">System</button>
+          </div>
+          <figcaption class="art-type">UMass Boston Robotics &amp; Engineering Club · Phase 1 design</figcaption>
+        </figure>
+      </header>
+      <dl class="numbers">
+        <div><dt>student engineers</dt><dd>6</dd></div>
+        <div><dt>thruster mounts</dt><dd>6</dd></div>
+        <div><dt>target test depth</dt><dd>1 m</dd></div>
+      </dl>
+
+      <div class="case-body split">
+        <section><h2>Design notes</h2>
+          <ul class="tags"><li>Team lead</li><li>Embedded systems</li><li>STM32</li><li>NVIDIA Jetson</li><li>Gazebo</li></ul>
+        </section>
+        <div class="story">
+          <h3>One vehicle, different experiments</h3>
+          <p>A lab studying water quality needs a different set of sensors from a team tracing underwater cables. We’re designing a common mount with power and data connections so a team can swap the payload and keep the same propulsion and control systems.</p>
+          <h3>Designing the carrier board</h3>
+          <p>Our first schematic brings power regulation, sensor interfaces, battery monitoring, leak detection, and six thruster outputs onto one board. The STM32 will control depth and heading while an NVIDIA Jetson processes camera images and sends movement commands.</p>
+          <h3>Fitting six thrusters</h3>
+          <p>Our robotics club adapted the frame and enclosure from scottmayberry’s Miniature Underwater Robot (MUR v1.0.1, CERN-OHL-P-2.0). We revised all six thruster mounts, repositioned the spacers, and designed the internal layout.</p>
+          <h3>What we can test now</h3>
+          <p>We have a CAD assembly, a draft schematic, and a simulation of the vehicle following a cable. Our next steps are electrical review, board fabrication, assembly, and controlled tank trials at depths up to one meter.</p>
+        </div>
+      </div>
+
+
+      <section class="case-media" id="hardware">
+        <h2>Vehicle electronics</h2>
+        <div class="gallery gallery-2">
+          <figure>
+            <a class="enlarge" href="../images/auv-schematic.webp" data-caption="STM32 carrier board" aria-label="Enlarge STM32 carrier board">
+              <img loading="lazy" src="../images/auv-schematic.webp" alt="The first schematic for power, sensing, and thruster control. The design is awaiting electrical verification.">
+              <span><svg class="icon zoom" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.25"/><path d="M16 16l5.5 5.5M7.5 10.5h6m-3-3v6"/></svg></span>
+            </a>
+            <figcaption><b>STM32 carrier board</b> The first schematic for power, sensing, and thruster control. The design is awaiting electrical verification.</figcaption>
+          </figure>
+          <figure>
+            <a class="enlarge" href="../images/auv-architecture.webp" data-caption="System architecture" aria-label="Enlarge System architecture">
+              <img loading="lazy" src="../images/auv-architecture.webp" alt="The Jetson sends motion commands to the STM32 and receives vehicle data in return.">
+              <span><svg class="icon zoom" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.25"/><path d="M16 16l5.5 5.5M7.5 10.5h6m-3-3v6"/></svg></span>
+            </a>
+            <figcaption><b>System architecture</b> The Jetson sends motion commands to the STM32 and receives vehicle data in return.</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="case-media vision" id="vision" aria-labelledby="vision-heading">
+        <div class="split">
+          <h2 id="vision-heading">Can a camera follow a cable in murky water?</h2>
+          <p>For NASA ORBIT Earth, we proposed testing NASA Langley’s Computational Visual Servo on the Jetson. We’ll run the same footage through our cable detector with and without image enhancement, then compare missed detections, false alarms, position error, and processing time under different lighting and water conditions.</p>
+        </div>
+        <div class="gallery gallery-2">
+          <figure>
+            <a class="enlarge" href="../images/auv-contours.webp" data-caption="Cable detection" aria-label="Enlarge Cable detection">
+              <img loading="lazy" src="../images/auv-contours.webp" alt="Green contours trace the cable in our baseline image test, before any NASA image enhancement.">
+              <span><svg class="icon zoom" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.25"/><path d="M16 16l5.5 5.5M7.5 10.5h6m-3-3v6"/></svg></span>
+            </a>
+            <figcaption><b>Cable detection</b> Green contours trace the cable in our baseline image test, before any NASA image enhancement.</figcaption>
+          </figure>
+          <figure>
+            <a class="enlarge" href="../images/auv-gazebo.webp" data-caption="Gazebo simulation" aria-label="Enlarge Gazebo simulation">
+              <img loading="lazy" src="../images/auv-gazebo.webp" alt="A simulated vehicle follows a modeled cable across a virtual seabed.">
+              <span><svg class="icon zoom" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.25"/><path d="M16 16l5.5 5.5M7.5 10.5h6m-3-3v6"/></svg></span>
+            </a>
+            <figcaption><b>Gazebo simulation</b> A simulated vehicle follows a modeled cable across a virtual seabed.</figcaption>
+          </figure>
+        </div>
+      </section>
+      <a class="next-case" href="am-radio.html">
+        <div><span class="micro">Next project</span><h2>Tunable AM Receiver</h2></div><svg class="icon right" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7.5-7.5L21 12l-7.5 7.5"/></svg>
+      </a>
+    </article>
+        <dialog id="viewer" aria-label="Image viewer">
+      <div class="viewer-inner">
+        <button class="dismiss" aria-label="Close image" autofocus><svg class="icon close" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5.5 5.5 13 13m0-13-13 13"/></svg></button>
+        <img class="full" alt="">
+        <div class="view-control">
+          <button class="prev" aria-label="Previous image"><svg class="icon left" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H3m7.5 7.5L3 12l7.5-7.5"/></svg></button>
+          <div class="caption" aria-live="polite"></div>
+          <button class="next" aria-label="Next image"><svg class="icon right" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-7.5-7.5L21 12l-7.5 7.5"/></svg></button>
+        </div>
+        <a class="original" target="_blank" rel="noopener">Open full image <svg class="icon out" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+      </div>
+    </dialog>
+  </main>
+  <footer class="footer">
+    <div class="wrap">
+      <span>© <span data-year>2026</span> Duy (Simon) Pham</span>
+      <a href="#top">Back to top <svg class="icon up" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5v-17m-7 7 7-7 7 7"/></svg></a>
+    </div>
+  </footer>
+</body>
+</html>

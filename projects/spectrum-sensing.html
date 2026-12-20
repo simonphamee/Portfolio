@@ -12,7 +12,7 @@
   <meta property="og:description" content="A three-node radio testbed for studying how receivers share observations when network links drop out.">
   <meta property="og:url" content="https://simonphamee.com/projects/spectrum-sensing.html">
   <meta property="og:type" content="article">
-  <meta property="og:image" content="https://simonphamee.com/images/spectrum.webp">
+  <meta property="og:image" content="https://simonphamee.com/images/sdr-testbed.webp">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="../favicon.svg">
   <link rel="stylesheet" href="../site.css">
@@ -43,7 +43,8 @@
           <p class="micro">Wireless research</p>
           <h1>Distributed Spectrum Sensing</h1>
           <p>Two radios can listen to the same channel and disagree about whether it’s occupied. At UMass Boston’s UCaN Lab, I study how the links between receivers shape that decision.</p>
-          <div class="resources"><a class="btn primary" href="../DSS-Midterm.pdf" target="_blank" rel="noopener">Midterm report <svg class="icon out" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+          <div class="resources"><a class="btn primary" href="#pi-demo"><svg class="icon play" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4.7c0-.8.85-1.27 1.48-.9l12.05 7.34a1 1 0 0 1 0 1.72L7.48 20.2c-.63.37-1.48-.1-1.48-.9Z" fill="currentColor" stroke="none"/></svg> Pi demo</a>
+            <a class="btn secondary" href="../DSS-Midterm.pdf" target="_blank" rel="noopener">Midterm report <svg class="icon out" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
             <a class="btn secondary" href="../Research_Presentation.pdf" target="_blank" rel="noopener">Workshop slides <svg class="icon out" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
         </div>
         <a class="poster-link" href="../NewSDR2026.pdf" target="_blank" rel="noopener" aria-label="Open the full NEWSDR 2026 research poster as a PDF">
@@ -57,7 +58,28 @@
         <div><dt>connectivity matrix</dt><dd>3 × 3</dd></div>
         <div><dt>signal processing</dt><dd>GNU Radio</dd></div>
       </dl>
-      
+      <section class="pi-demo" id="pi-demo" aria-labelledby="pi-title">
+        <div class="demo-text">
+          <p class="micro">Testbed recording · 33 seconds</p>
+          <h2 id="pi-title">Manual link control on Raspberry&nbsp;Pi</h2>
+          <p>I built this demo to control which of our three Raspberry Pis can exchange messages. I edit a 3 × 3 matrix, save it as a CSV, and send the settings to each Pi.</p>
+          <p id="pi-key">Green means a report arrived in the last three seconds. The diagonal shows which Pis are online. The other cells show messages between them.</p>
+        </div>
+        <figure class="film">
+          <video id="pi-player" controls playsinline preload="none" poster="../images/pi-link-poster.webp" width="896" height="726" aria-labelledby="pi-title" aria-describedby="pi-key pi-description">
+            <source src="../media/pi-link-control.mp4" type="video/mp4">
+            <a href="../media/pi-link-control.mp4">Open the Raspberry Pi demo video</a>
+          </video>
+          <figcaption><span>Recorded by Simon Pham · No audio</span><a href="../media/pi-link-control.mp4" target="_blank" rel="noopener">Open video <svg class="icon out" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></a></figcaption>
+        </figure>
+        <div class="chapter-list js" role="group" aria-label="Play from a moment in the recording">
+          <button type="button" data-seek="0" aria-controls="pi-player"><svg class="icon play" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4.7c0-.8.85-1.27 1.48-.9l12.05 7.34a1 1 0 0 1 0 1.72L7.48 20.2c-.63.37-1.48-.1-1.48-.9Z" fill="currentColor" stroke="none"/></svg><span>0:00</span>All three Pis exchange messages</button>
+          <button type="button" data-seek="8" aria-controls="pi-player"><svg class="icon play" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4.7c0-.8.85-1.27 1.48-.9l12.05 7.34a1 1 0 0 1 0 1.72L7.48 20.2c-.63.37-1.48-.1-1.48-.9Z" fill="currentColor" stroke="none"/></svg><span>0:08</span>Pi 0 and Pi 1 lose contact</button>
+          <button type="button" data-seek="21" aria-controls="pi-player"><svg class="icon play" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4.7c0-.8.85-1.27 1.48-.9l12.05 7.34a1 1 0 0 1 0 1.72L7.48 20.2c-.63.37-1.48-.1-1.48-.9Z" fill="currentColor" stroke="none"/></svg><span>0:21</span>Only the diagonal stays green</button>
+          <button type="button" data-seek="29" aria-controls="pi-player"><svg class="icon play" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4.7c0-.8.85-1.27 1.48-.9l12.05 7.34a1 1 0 0 1 0 1.72L7.48 20.2c-.63.37-1.48-.1-1.48-.9Z" fill="currentColor" stroke="none"/></svg><span>0:29</span>All six message paths return</button>
+        </div>
+        <p id="pi-description" class="sr">The control matrix appears above the reception grid. I block messages in both directions between Pi 0 and Pi 1. I turn off the remaining links, leaving three green cells on the diagonal. When I restore the links, the entire grid turns green again.</p>
+      </section>
       <div class="case-body split">
         <section><h2>My research</h2>
           <ul class="tags"><li>Inter-node connectivity</li><li>GNU Radio</li><li>Raspberry Pi</li><li>ZeroMQ</li><li>MATLAB</li></ul>

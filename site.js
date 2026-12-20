@@ -6,6 +6,28 @@ const all = (selector, scope = document) => Array.from(scope.querySelectorAll(se
 document.documentElement.classList.add('ready');
 find('[data-year]').textContent = new Date().getFullYear();
 
+// Keep the testbed recording independent of the illustrative network below it.
+const piPlayer = find('#pi-player');
+if (piPlayer) {
+  const points = all('[data-seek]');
+  const syncChapter = () => {
+    const current = points.filter(b => Number(b.dataset.seek) <= piPlayer.currentTime).at(-1);
+    points.forEach(b => {
+      if (b === current && !piPlayer.ended) b.setAttribute('aria-current','time');
+      else b.removeAttribute('aria-current');
+    });
+  };
+  points.forEach(button => button.addEventListener('click', () => {
+    piPlayer.currentTime = Number(button.dataset.seek);
+    piPlayer.play().catch(() => piPlayer.focus());
+    const bounds = piPlayer.getBoundingClientRect();
+    if (bounds.top < find('.header').offsetHeight || bounds.bottom > innerHeight) {
+      piPlayer.scrollIntoView({block:'center'});
+    }
+  }));
+  ['playing','timeupdate','seeked','ended'].forEach(event => piPlayer.addEventListener(event,syncChapter));
+}
+
 const nav = find('#navigation');
 const menu = find('.toggle');
 function setMenu(open) {

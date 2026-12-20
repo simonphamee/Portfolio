@@ -20,5 +20,7 @@ Place the contents of this directory in the publishing root, with `index.html` a
 - The AM receiver uses the KiCad PCB model, routed layout, and circuit schematic. The NASA HASP images are the team's KiCad and FreeCAD design views from the project reports.
 - `DSS-Midterm.pdf` is the public seven-page technical report. Keep the authors' email addresses and appended résumés out of the website copy. The original NEWSDR poster and workshop presentation are separate documents.
 - The three historical echo traces come from figure 1 of Frank Eliot’s `Moon-Bounce-Elint.pdf`. The separate antenna design report is `The Moon.pdf`.
-- The drone and key fob covers are concept illustrations. The spectrum trace and three-node connectivity example illustrate the concepts.
+- The outdoor DSS testbed photo comes from the NEWSDR slides. The video in `media/pi-link-control.mp4` is an excerpt from Simon Pham’s recording. It shows the control matrix and the live reception grid together. The interactive three-node example is a separate model.
+- The AUV page shows the UMass Boston Robotics & Engineering Club’s Phase 1 design, draft electronics, and baseline tests. External frame and enclosure adapted from scottmayberry’s Miniature Underwater Robot (MUR), version 1.0.1, under CERN-OHL-P-2.0.
+- The drone and key fob covers are concept illustrations.
 

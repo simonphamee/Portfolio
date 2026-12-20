@@ -683,4 +683,107 @@ dialog::backdrop {background: #060b18e8; backdrop-filter: blur(7px)}
   .research,.node-study {break-inside:avoid}
 }
 
+/* Field testbed and the recorded Raspberry Pi link controls */
+.cover-testbed img {object-position:50% 56%}
+.demo-link {display:inline-flex;align-items:center;gap:4px}
+.demo-link .icon {width:.92em;height:.92em}
+.pi-demo {
+  display:grid;grid-template-columns:minmax(0,1fr) 51%;gap:24px 6.5%;
+  grid-template-areas:"intro video" "chapters video";align-items:center;
+  padding-block:clamp(58px,6vw,88px);border-bottom:1px solid var(--line)
+}
+.demo-text {grid-area:intro;align-self:end}
+.demo-text h2 {margin:12px 0 20px}
+.demo-text p:not(.micro) {line-height:1.58;text-wrap:pretty}
+.demo-text p+p {margin-top:14px}
+.film {grid-area:video;min-width:0}
+.film video {display:block;width:100%;height:auto;aspect-ratio:896/726;border-radius:14px;background:#141d2c}
+.film figcaption {display:flex;justify-content:space-between;gap:8px 14px;color:var(--quiet);font-size:13px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.film figcaption a {font-weight:550;display:inline-flex;align-items:center;color:var(--blue);gap:4px}
+.film a:hover {text-decoration:underline}
+.film a .icon {width:14px;height:14px}
+.chapter-list {align-self:start;grid-area:chapters;flex-direction:column;border-top:1px solid var(--line)}
+.chapter-list button {
+  display:flex;align-items:center;gap:14px;min-height:45px;padding:10px 6px;
+  border-bottom:1px solid var(--line);font-size:15px;font-weight:520;color:var(--ink);text-align:left;line-height:1.4
+}
+.chapter-list span {font:500 13px/1.4 var(--mono)}
+.chapter-list .icon {width:16px;height:16px;color:var(--blue)}
+.chapter-list button:hover,.chapter-list button[aria-current] {background:#f1f6ff;color:var(--blue)}
+
+/* Modular AUV. Frame the plan view from the two-view CAD plate. */
+.cover-auv,.auv-cad {
+  background-image:var(--grid),linear-gradient(135deg,#edf7fb,#d7ecff);
+  background-size:24px 24px,24px 24px,cover
+}
+.cover-auv {aspect-ratio:1.53;display:grid;place-items:center}
+.auv-plan {width:100%;aspect-ratio:1.68;position:relative;overflow:hidden;mix-blend-mode:multiply;transform:rotate(-7deg)}
+.auv-plan img {
+  position:absolute;left:50%;top:50%;max-width:none;width:150%;height:auto;aspect-ratio:auto;
+  transform:translate(-50%,-50%) rotate(90deg) translateX(-21.25%)
+}
+.card:hover .auv-plan img {transform:translate(-50%,-50%) rotate(90deg) translateX(-21.25%) scale(1.044)}
+.case-auv .case-copy h1 {font-size:clamp(42px,4.1vw,66px);text-wrap:pretty}
+.case-auv .flat-view img {width:100%;height:100%;max-height:none;position:absolute;inset:0;object-fit:contain}
+.case-auv .auv-cad img {mix-blend-mode:multiply}
+.auv-drawing,.case-auv #hardware .enlarge {background:white}
+.case-auv .auv-drawing img,.case-auv #hardware .enlarge img {padding:2.4%}
+.case-auv .vision .split {margin-bottom:36px}
+.vision p {text-wrap:pretty}
+.case-auv .vision h2 {margin-bottom:0;font-size:clamp(32px,2.8vw,42px)}
+.case-auv .vision .enlarge img {object-fit:cover}
+#work-auv .micro {text-wrap:pretty}
+@media screen and (min-width:741px) and (max-width:1200px) {
+  .case-spectrum-sensing .resources .primary {width:100%}
+  .case-spectrum-sensing .resources .secondary {flex:auto;font-size:14px;padding-inline:10px}
+}
+@media screen and (min-width:741px) {
+  /* Six standard cards plus one wide feature. Each filter keeps a full final row. */
+  .cards:not(:has(.card[hidden])) #work-auv {
+    display:grid;grid-column:1/-1;grid-template-columns:1fr 46%;grid-template-rows:1fr auto 1fr;
+    column-gap:4%;padding:0 2.5% 0 4%;background:linear-gradient(110deg,#f1f7ff,#e2f3fb);overflow:hidden;
+    border:1px solid #dbe8f4
+  }
+  .cards:not(:has(.card[hidden])) #work-auv .cover {
+    grid-area:1/2/4;aspect-ratio:1.73;background:transparent;mix-blend-mode:multiply;overflow:visible;align-self:center
+  }
+  .cards:not(:has(.card[hidden])) #work-auv .micro {align-self:end;margin:32px 0 12px;font-size:12px}
+  .cards:not(:has(.card[hidden])) #work-auv h3 {font-size:clamp(26px,2.52vw,39px);letter-spacing:-.05em;justify-content:start;gap:14px;line-height:1.12}
+  .cards:not(:has(.card[hidden])) #work-auv .summary {max-width:52ch;margin:14px 0 32px;font-size:clamp(16px,1.28vw,18px)}
+}
+@media screen and (min-width:741px) and (max-width:940px) {
+  .cards:has(.card[hidden]) #work-auv {grid-column:1/-1;display:grid;grid-template-columns:calc(50% - 9px) 1fr;grid-template-rows:1fr auto 1fr;gap:0 24px}
+  .cards:has(.card[hidden]) #work-auv .cover {grid-area:1/1/4;align-self:center}
+  .cards:has(.card[hidden]) #work-auv .micro {align-self:end}
+  .case-auv .case-copy h1 {font-size:clamp(35px,4.6vw,42px)}
+  .case-auv .switches button {padding-inline:8px;font-size:12px}
+  .pi-demo {grid-template-columns:minmax(0,1fr) 48%;column-gap:4%;grid-template-areas:"intro video" "chapters chapters"}
+  .pi-demo .chapter-list {flex-flow:row wrap}
+  .pi-demo .chapter-list button {width:50%;font-size:14px;gap:9px}
+}
+@media screen and (max-width:740px){
+  .pi-demo {display:flex;flex-direction:column;align-items:stretch;padding-block:44px;gap:22px}
+  .demo-text,.chapter-list {align-self:stretch}
+  .chapter-list button {font-size:14px;gap:10px}
+  .film figcaption {font-size:12px}
+  .case-auv .case-copy h1 {font-size:clamp(35px,9.9vw,54px)}
+  .case-auv .vision h2 {margin-bottom:20px}
+  .case-auv .vision .split {margin-bottom:24px}
+  .case-auv .resources,.case-spectrum-sensing .resources {gap:8px}
+  .case-spectrum-sensing .resources .primary {width:100%}
+  .case-spectrum-sensing .resources .secondary {flex:auto}
+}
+@media screen and (max-width:380px) {
+  .film figcaption {gap:8px;font-size:11px}
+  .case-auv .resources .btn,.case-spectrum-sensing .resources .secondary {font-size:13px;padding-inline:10px}
+  .chapter-list button {gap:6px;padding-inline:2px;font-size:13px}
+}
+@media screen and (max-width:405px), screen and (min-width:741px) and (max-width:835px) {
+  .case-auv .resources .btn {flex:auto}
+}
+@media print {
+  .ready .chapter-list.js {display:none!important}
+  .pi-demo {break-inside:avoid}
+}
+
 
